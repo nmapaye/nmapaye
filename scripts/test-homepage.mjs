@@ -330,7 +330,7 @@ test('homepage extraction keeps one canonical record for each project', async ()
     'A battery-powered sensor on a patchy network has to keep sampling on schedule while sends are retried',
     'A header-only C++20 library with two queues.',
     'A Kubernetes operator in Go that watches a canary release.',
-    'I wanted to keep track of caffeine and sleep with both staying on my own phone.',
+    'I wanted to track caffeine and sleep on my own phone.',
   ];
 
   for (const claim of claims) {
@@ -756,7 +756,7 @@ test('homepage renders the approved issue shell and cover', async () => {
   assert.match(html, /<main id="main-content"[^>]*tabindex="-1"[^>]*>/);
   assert.match(text, /NM\s*\/\s*Issue 01/i);
   assert.match(text, /SYSTEMS\s*TO\s*SCREENS/i);
-  assert.match(text, /Firmware, security, an iOS app\. I write up what I learn building each one\./);
+  assert.match(text, /Firmware, security, an iOS app\./);
   assert.match(text, /See the work/);
   assert.match(html, /href="https:\/\/aurora\.nmapaye\.com"/);
   assert.match(text, /Operating range/);

@@ -41,7 +41,7 @@ export const projectBooks: ProjectBook[] = [
     category: 'Formal verification',
     color: 'paper',
     description: 'Formal theorem proving in Lean.',
-    body: 'A Lean project of 154 declarations, every one passing a fresh rebuild at --trust=0 with a full axiom audit, so every result traces back to Lean’s standard axioms.',
+    body: 'A Lean project of 154 declarations, every one passing a fresh rebuild at --trust=0 with a full axiom audit.',
     role: 'Designed and built by me.',
     stack: ['Lean 4'],
     status: 'Complete.',
@@ -55,6 +55,6 @@ export const projectBooks: ProjectBook[] = [
     body: 'A wearable band designed from requirements up: schematic captured as code, board layout done at file level with scripted routing, and ERC/DRC checks run headless after every change. Firmware comes last, from the final netlist.',
     role: 'Designed and built by me.',
     stack: ['KiCad', 'Freerouting'],
-    status: 'Pre-fabrication; the design goes through my own manufacturing review before ordering.',
+    status: 'Pre-fabrication, in my own manufacturing review.',
   },
 ];
