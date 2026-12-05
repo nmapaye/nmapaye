@@ -14,7 +14,7 @@ Software Engineer
 
 - **GitOps (SLO-driven Canary Operator):** Go-based Kubernetes Operator for SLO-driven canaries; integrated Prometheus + Gatekeeper policies; automated rollback in <30s on p95 regression. [Repo](https://github.com/nmapaye/gitops) 
 - **SysLib (C++20):** header-only systems library with a lock-free SPSC ring, a blocking MPMC queue, and RAII resource wrappers. Tests cover ownership, wakeups, and concurrent delivery. [Repo](https://github.com/nmapaye/syslib) · [Case study](https://nmapaye.com/writing/syslib-concurrency-design/)
-- **EmbNode (C++17):** FreeRTOS telemetry scaffolding with host-tested packet framing, modeled power accounting, and OTA coordination. DMA, hardware transport, and board validation remain work. [Repo](https://github.com/nmapaye/embnode) · [Case study](https://nmapaye.com/writing/embnode-telemetry-design/)
+- **EmbNode (C++17):** FreeRTOS telemetry scaffolding with host-tested packet framing, modeled power accounting, and OTA coordination. Next up: DMA, hardware transport, and board validation. [Repo](https://github.com/nmapaye/embnode) · [Case study](https://nmapaye.com/writing/embnode-telemetry-design/)
 - **AURORA (React Native, TypeScript, HealthKit, MMKV):** private on-device caffeine logging, optional read-only sleep import, and a 60-second vigilance test for iPhone and iPad. [Repo](https://github.com/nmapaye/aurora) · [Case study](https://nmapaye.com/writing/aurora-private-caffeine-tracking/)
 
 ## Showcased Skills

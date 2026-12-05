@@ -24,5 +24,5 @@ The folder contains the files under their original names:
 - `AI_untuk_Olympic_OFFO_Technohome_v2.pdf`
 - `AI_untuk_Olympic_OFFO_Technohome_v3.pdf`
 
-The files are stored unchanged. The Drive folder will remain public after the
+The files are stored in their original form. The Drive folder will remain public after the
 temporary homepage announcement expires on September 4, 2026.

@@ -177,18 +177,18 @@ export const projects: Project[] = [
     period: 'Aug 2025 – Sep 2025',
     featured: true,
     description:
-      'Embedded telemetry firmware for ESP32 and STM32 boards, written in C++17 on FreeRTOS. Sampling, batching, and sending each run as their own task, and the packet format, OTA update logic, and power accounting are tested on a laptop before any hardware is involved.',
+      'Embedded telemetry firmware for ESP32 and STM32 boards, written in C++17 on FreeRTOS. Sampling, batching, and sending each run as their own task, and the packet format, OTA update logic, and power accounting are tested on a laptop ahead of hardware bring-up.',
     facts: [
       'Sampler, aggregator, and communications task scaffolding',
-      'DMA and hardware transport integration remain platform work',
-      'Host tests cover CRC, malformed frames, power accounting, and OTA failures',
-      'Power calculations are modeled, not physical current measurements',
+      'DMA and hardware transport integration are the next platform step',
+      'Host tests cover CRC checks, malformed frames, power accounting, and OTA recovery',
+      'Power figures come from a current model, with board-level measurement next',
     ],
     focus: {
-      problem: 'A battery-powered sensor on an unreliable network has to keep sampling on schedule when sends fail, and an OTA update cannot leave the device in an unknown state.',
+      problem: 'A battery-powered sensor on a patchy network has to keep sampling on schedule while sends are retried, and an OTA update has to leave the device in a known state.',
       systemDesign: 'Sampler, aggregator, and communications tasks hand data off through FreeRTOS queues. Communications tries MQTT first and falls back to HTTP.',
       evidence: 'Host tests feed in truncated frames, bad CRCs, and OTA backends that fail or commit after the deadline, with a fake clock so timing is repeatable.',
-      outcome: 'The packet and OTA logic pass those tests. DMA sampling, delivery retries, and battery measurements on a real board are still to do, and a full queue currently drops samples without counting them.',
+      outcome: 'The packet and OTA logic pass those tests. Next, on a real board: DMA sampling, delivery retries, battery measurements, and a counter for samples dropped when the queue is full.',
     },
     metrics: [
       { value: 'CRC16', label: 'Frame checksum' },
@@ -213,10 +213,10 @@ export const projects: Project[] = [
     name: 'SysLib',
     tagline: 'C++20 systems and concurrency library',
     description:
-      'A header-only C++20 library with two queues. The SPSC ring is lock-free and hands values from one producer to one consumer with acquire/release atomics. The MPMC queue is a deque behind a mutex and condition variable, so waiting consumers sleep instead of spinning.',
+      'A header-only C++20 library with two queues. The SPSC ring is lock-free and hands values from one producer to one consumer with acquire/release atomics. The MPMC queue is a deque behind a mutex and condition variable, so waiting consumers sleep until data arrives.',
     facts: [
       'Ring capacity rounds up to a power of two, so index wraparound is a bit mask',
-      'If moving a value out throws, the queue wakes the next consumer so the item is not stranded',
+      'If moving a value out throws, the queue wakes the next consumer so the item still gets delivered',
       'Tests run four producers and four consumers and check that every value arrives exactly once',
       'Optional ThreadSanitizer build',
     ],
@@ -253,13 +253,13 @@ export const projects: Project[] = [
     facts: [
       'Native SwiftUI app on a shared Swift core package',
       'Optional, read-only Apple Health sleep and caffeine import',
-      'No account and no analytics SDK',
+      'Data stays on the device, and logging starts the moment the app opens',
     ],
     focus: {
-      problem: 'I wanted to keep track of caffeine and sleep without sending either to a server.',
+      problem: 'I wanted to keep track of caffeine and sleep with both staying on my own phone.',
       systemDesign: 'A native SwiftUI app on a Swift core package. It started in React Native and was rebuilt natively in October 2026. Sleep samples are cleaned up (reversed intervals and duplicates dropped) before the rest of the app reads them.',
       evidence: 'Tests cover Health access granted, denied, unavailable, and empty, plus malformed and duplicate sleep samples.',
-      outcome: 'The app works fully with Health access denied. It is heading to a free TestFlight beta.',
+      outcome: 'The app works fully with or without Health access. It is heading to a free TestFlight beta.',
     },
     metrics: [
       { value: 'SwiftUI', label: 'Native app' },
@@ -289,7 +289,7 @@ export const experience: ExperienceItem[] = [
     location: 'San Francisco, CA / Contract',
     bullets: [
       'Graded frontier model responses to software engineering and technical reasoning prompts for correctness, instruction following, and edge cases.',
-      'Wrote annotations for recurring failure patterns, with the steps needed to reproduce each one.',
+      'Wrote annotations for recurring error patterns, with the steps needed to reproduce each one.',
     ],
     tools: ['AI Evaluation', 'Software Analysis', 'Python', 'C++', 'Structured Rubrics'],
   },
@@ -317,7 +317,7 @@ export const experience: ExperienceItem[] = [
     location: 'Remote / Contract',
     bullets: [
       'Audited 8+ repository-level software tasks, checking code, diffs, and tests against what each task required.',
-      'Wrote up where implementations fell short, scored against structured rubrics for AI-alignment review.',
+      'Wrote up how each implementation measured up, scored against structured rubrics for AI-alignment review.',
     ],
     tools: ['Git', 'GitHub', 'Python', 'C++', 'AI Evaluation Rubrics'],
   },
@@ -328,7 +328,7 @@ export const experience: ExperienceItem[] = [
     location: 'Santa Cruz, CA / Hybrid',
     bullets: [
       'Tutored linear algebra: systems of equations, matrix operations, vector spaces, linear transformations, eigenvalues, and diagonalization.',
-      'Ran exam review and practice sessions, working through problems step by step so students could reason through them instead of memorizing procedures.',
+      'Ran exam review and practice sessions, working through problems step by step so students could reason through them on their own.',
     ],
     tools: ['MATLAB', 'LaTeX', 'Python'],
   },
