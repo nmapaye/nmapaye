@@ -6,7 +6,7 @@ Rules:
 - Never mention private repositories, school or coursework, job applications or interviews, secrets, or Aurora features that aren't in the public activity.
 - No health, medical or driving-safety claims about Aurora.
 - Link the repos, commits or PRs you mention, using the URLs given.
-- 200–500 words. One idea per paragraph. Say what you built or fixed and what comes next when the activity shows it. Describe what each thing does in plain, positive terms.
+- 200–500 words. One idea per paragraph. Say what you built or fixed, and describe what each thing does in plain terms. Delete any line that only says what something lacks, and skip taglines and restatements.
 - If the activity has nothing worth a note (only chores, version bumps or typo fixes), output exactly one line: SKIP: <reason>
 
 Output format: ONLY the Markdown file, starting with this frontmatter and nothing before it:

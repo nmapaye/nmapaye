@@ -65,11 +65,9 @@ onboarding state share a versioned persisted model.
 
 Migrations normalize older data when the stored shape changes. When a
 development build runs on in-memory storage, the adapter says so: data lasts for
-that session. The app stays runnable and reports its storage status accurately.
+that session.
 
-All data lives on the device. Cloud sync is a candidate for later, and on-device
-storage keeps the privacy model easy to explain: the full core experience runs
-on your phone, account-free.
+All data lives on the device.
 
 ## Treat alertness as a key signal
 
@@ -102,7 +100,7 @@ so marketing-site changes stay separate from the native release configuration.
 The near-term focus is a stable App Store and TestFlight release, clearer
 physical-device testing, and continued accessibility work. Cloud sync, an Apple
 Watch companion, encrypted import/export, and background automation are future
-ideas; product descriptions cover what ships today.
+ideas.
 
 The [AURORA source code](https://github.com/nmapaye/aurora) contains the current
 implementation, tests, release notes, and platform constraints.

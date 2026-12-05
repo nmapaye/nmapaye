@@ -177,12 +177,12 @@ export const projects: Project[] = [
     period: 'Aug 2025 – Sep 2025',
     featured: true,
     description:
-      'Embedded telemetry firmware for ESP32 and STM32 boards, written in C++17 on FreeRTOS. Sampling, batching, and sending each run as their own task, and the packet format, OTA update logic, and power accounting are tested on a laptop ahead of hardware bring-up.',
+      'Embedded telemetry firmware for ESP32 and STM32 boards, written in C++17 on FreeRTOS. Sampling, batching, and sending each run as their own task, and the packet format, OTA update logic, and power accounting are tested on a laptop.',
     facts: [
       'Sampler, aggregator, and communications task scaffolding',
       'DMA and hardware transport integration are the next platform step',
       'Host tests cover CRC checks, malformed frames, power accounting, and OTA recovery',
-      'Power figures come from a current model, with board-level measurement next',
+      'Power figures come from a current model',
     ],
     focus: {
       problem: 'A battery-powered sensor on a patchy network has to keep sampling on schedule while sends are retried, and an OTA update has to leave the device in a known state.',
@@ -253,10 +253,10 @@ export const projects: Project[] = [
     facts: [
       'Native SwiftUI app on a shared Swift core package',
       'Optional, read-only Apple Health sleep and caffeine import',
-      'Data stays on the device, and logging starts the moment the app opens',
+      'Data stays on the device',
     ],
     focus: {
-      problem: 'I wanted to keep track of caffeine and sleep with both staying on my own phone.',
+      problem: 'I wanted to track caffeine and sleep on my own phone.',
       systemDesign: 'A native SwiftUI app on a Swift core package. It started in React Native and was rebuilt natively in October 2026. Sleep samples are cleaned up (reversed intervals and duplicates dropped) before the rest of the app reads them.',
       evidence: 'Tests cover Health access granted, denied, unavailable, and empty, plus malformed and duplicate sleep samples.',
       outcome: 'The app works fully with or without Health access. It is heading to a free TestFlight beta.',
@@ -328,7 +328,7 @@ export const experience: ExperienceItem[] = [
     location: 'Santa Cruz, CA / Hybrid',
     bullets: [
       'Tutored linear algebra: systems of equations, matrix operations, vector spaces, linear transformations, eigenvalues, and diagonalization.',
-      'Ran exam review and practice sessions, working through problems step by step so students could reason through them on their own.',
+      'Ran exam review and practice sessions, working through problems step by step so students could reason through them.',
     ],
     tools: ['MATLAB', 'LaTeX', 'Python'],
   },

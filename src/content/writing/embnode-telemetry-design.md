@@ -1,15 +1,14 @@
 ---
 title: "EmbNode: testing telemetry before connecting hardware"
 seoTitle: "EmbNode Telemetry Design | Nathaniel Mapaye"
-description: "Packet framing, OTA failure handling, and power accounting in a C++17 telemetry prototype, with the scope of host testing spelled out."
+description: "Packet framing, OTA failure handling, and power accounting in a C++17 telemetry prototype."
 publishedDate: 2026-09-09
 tags: [C++17, FreeRTOS, Embedded systems, Telemetry, CRC16, Testing]
 ---
 
 EmbNode is my telemetry prototype for an ESP32 or STM32 environment with
 FreeRTOS. Its host build isolates packet framing, power accounting, and an OTA
-coordinator so those behaviors can be tested on a laptop, ahead of a board or a
-network service. The current CMake configuration requests C++17.
+coordinator so those behaviors can be tested on a laptop. The current CMake configuration requests C++17.
 
 This article describes [commit eef04e4](https://github.com/nmapaye/embnode/tree/eef04e4ee93c3284d01180d99dc9f86f6d723e0c).
 The repository includes FreeRTOS task scaffolding. A finished DMA sampler,
@@ -21,9 +20,8 @@ next stages.
 The [sampler task](https://github.com/nmapaye/embnode/blob/eef04e4ee93c3284d01180d99dc9f86f6d723e0c/src/tasks/sampler_task.cpp)
 uses `vTaskDelayUntil` for periodic scheduling and produces a simulated sample.
 It records timing relative to an ideal schedule and logs jitter outside a
-configured budget. Integration with a DMA completion callback is the next platform
-step, and measurements on hardware will show how the board performs against that
-budget.
+configured budget. DMA completion callback integration and hardware measurements
+come next.
 
 The aggregator receives samples and batches them into frames. Communications
 receives frames, encodes them, tries an MQTT hook first, and falls back to an HTTP
@@ -33,8 +31,7 @@ creates places to inspect timing and queue pressure.
 Today the loop moves straight on after a full-queue push and after an HTTP send.
 Three additions come next: a drop counter so queue saturation shows up in the
 metrics, handling of the HTTP result, and a durable retry queue with delivery
-acknowledgment. Together they form the explicit loss and retry policy that
-unattended use calls for.
+acknowledgment.
 
 ## Defining a packet independently of a C++ structure
 
@@ -65,13 +62,12 @@ sender authentication would come from a separate MAC or signature.
 
 The [OTA coordinator](https://github.com/nmapaye/embnode/blob/eef04e4ee93c3284d01180d99dc9f86f6d723e0c/src/ota/ota.cpp)
 requires a backend with begin, write, finalize, and abort operations. The
-compatibility wrapper reports failure until a backend is supplied, so an update
-counts as complete only when a real platform implementation finished it.
+compatibility wrapper reports failure until a backend is supplied.
 
 The coordinator tells apart an update that stopped before commitment from an
 image that committed after the deadline, and returns `CommittedAfterDeadline`
 for the second case. The caller records the late commit and treats the new image
-as installed, which matches the device's real state.
+as installed.
 The repository tests this with controlled backend behavior and a test clock.
 
 ## Power accounting and host evidence
@@ -101,5 +97,4 @@ on the board.
 Device deployment comes after these steps: define the sample payload format,
 settle how the FreeRTOS queue handles frames that own dynamic memory, count
 dropped samples, implement and test the transport and OTA backends, and measure
-timing and power on the target board. The host tests establish the logic, and
-the board work will establish the device.
+timing and power on the target board.
