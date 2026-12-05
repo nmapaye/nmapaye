@@ -756,7 +756,7 @@ test('homepage renders the approved issue shell and cover', async () => {
   assert.match(html, /<main id="main-content"[^>]*tabindex="-1"[^>]*>/);
   assert.match(text, /NM\s*\/\s*Issue 01/i);
   assert.match(text, /SYSTEMS\s*TO\s*SCREENS/i);
-  assert.match(text, /Firmware, security, an iOS app\./);
+  assert.match(text, /Firmware for ESP32 boards\. Security tools in Rust\. An iPhone app for your caffeine\./);
   assert.match(text, /See the work/);
   assert.match(html, /href="https:\/\/aurora\.nmapaye\.com"/);
   assert.match(text, /Operating range/);
