@@ -7,7 +7,7 @@
 > refuses to publish.
 
 ## Voice
-- First person, plain and specific. Says what he built, then what it doesn't do yet.
+- First person, plain and specific. Says what he built, then what comes next.
 - Casual openers in his own words ("a question from myself :P", "Anyways", "funnily enough").
   The technical sections stay sober and exact.
 - Self-aware and understated: no hype, no "game-changing". Happy to call generated text "AI-slop".
@@ -17,7 +17,8 @@
 - A short intro paragraph on why he cared, then `##` sections named for the decision
   ("Separating sampling, aggregation, and communications").
 - Links to exact commits or files when he makes a claim about code.
-- States limits outright: "It does not establish…", "remains platform work", "still to do".
+- States scope as next steps: "is the next platform step", "comes next", "next up".
+- Positive framing: describes what each thing does, rather than what it lacks or what broke.
 - Short tables for formats; code identifiers in backticks.
 
 ## Don'ts

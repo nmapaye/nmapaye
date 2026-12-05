@@ -327,10 +327,10 @@ test('homepage extraction keeps one canonical record for each project', async ()
   const html = await readHomepage();
   const text = visibleText(html);
   const claims = [
-    'A battery-powered sensor on an unreliable network has to keep sampling on schedule when sends fail',
+    'A battery-powered sensor on a patchy network has to keep sampling on schedule while sends are retried',
     'A header-only C++20 library with two queues.',
     'A Kubernetes operator in Go that watches a canary release.',
-    'I wanted to keep track of caffeine and sleep without sending either to a server.',
+    'I wanted to keep track of caffeine and sleep with both staying on my own phone.',
   ];
 
   for (const claim of claims) {
@@ -369,7 +369,7 @@ test('project cards keep their existing semantic content while exposing four dec
   assert.equal((html.match(/class="project-card"/g) ?? []).length, 3);
   assert.match(html, /href="\/writing\/aurora-private-caffeine-tracking\/"/);
   assert.match(html, /href="https:\/\/github\.com\/nmapaye\/embnode"/);
-  assert.match(html, /A battery-powered sensor on an unreliable network has to keep sampling on schedule/);
+  assert.match(html, /A battery-powered sensor on a patchy network has to keep sampling on schedule/);
   assert.doesNotMatch(cardStack, /card-stack__metadata/);
   assert.doesNotMatch(poster, /figcaption/);
   assert.match(projects, /\.work-feature__links\s*\{[\s\S]*?display:\s*flex;[\s\S]*?margin-top:\s*1\.5rem;/);
@@ -693,7 +693,7 @@ test('homepage work navigation targets rendered work and leads with systems evid
 
   assert.match(homepage, /href="\/#work"/);
   assert.match(homepage, /<section id="work"/);
-  assert.match(homepage, /A battery-powered sensor on an unreliable network/);
+  assert.match(homepage, /A battery-powered sensor on a patchy network/);
   assert.match(homepage, /Host tests feed in truncated frames, bad CRCs/);
 });
 
@@ -756,7 +756,7 @@ test('homepage renders the approved issue shell and cover', async () => {
   assert.match(html, /<main id="main-content"[^>]*tabindex="-1"[^>]*>/);
   assert.match(text, /NM\s*\/\s*Issue 01/i);
   assert.match(text, /SYSTEMS\s*TO\s*SCREENS/i);
-  assert.match(text, /Firmware, security, an iOS app\. I post what broke\./);
+  assert.match(text, /Firmware, security, an iOS app\. I write up what I learn building each one\./);
   assert.match(text, /See the work/);
   assert.match(html, /href="https:\/\/aurora\.nmapaye\.com"/);
   assert.match(text, /Operating range/);
