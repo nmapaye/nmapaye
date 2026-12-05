@@ -37,7 +37,9 @@ const stickerSources = projects.map((project) => (
 </div>
 
 <script>
+  import { enhanceProjectBooks } from '../../scripts/project-books.mjs';
   import { initializeMotion } from '../../scripts/motion/index.mjs';
   const root = document.querySelector('[data-motion-root]');
   if (root) initializeMotion(root);
+  enhanceProjectBooks(document.querySelector('[data-project-books]'));
 </script>

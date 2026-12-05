@@ -1,0 +1,228 @@
+---
+import { projectBooks } from '../data/project-books';
+---
+
+<div class="bookcase" role="region" data-project-books aria-labelledby="project-books-title">
+  <div class="bookcase__inner">
+    <h3 id="project-books-title" class="display">Project case studies</h3>
+    <ul class="bookcase__shelf">
+      {projectBooks.map((book) => (
+        <li class="book" style={`--cover-color: var(--${book.color})`}>
+          <details>
+            <summary class="book__cover">
+              <span class="book__category">{book.category}</span>
+              <span class="book__title">{book.title}</span>
+            </summary>
+            <article class="book__pages">
+              <header>
+                <p class="chapter__label">{book.category}</p>
+                <h4 id={`case-study-${book.id}`} class="display">{book.title}</h4>
+                <p>{book.description}</p>
+                <p>{book.body}</p>
+              </header>
+              <dl>
+                <dt>Role</dt>
+                <dd>{book.role}</dd>
+                <dt>Stack</dt>
+                <dd><ul class="book__stack">{book.stack.map((item) => <li>{item}</li>)}</ul></dd>
+                <dt>Status</dt>
+                <dd>{book.status}</dd>
+                {book.link && (
+                  <>
+                    <dt>Link</dt>
+                    <dd><a href={book.link}>{book.link}</a></dd>
+                  </>
+                )}
+              </dl>
+            </article>
+          </details>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <dialog class="bookcase__dialog">
+    <form method="dialog">
+      <button class="btn" type="submit" autofocus>Close</button>
+    </form>
+  </dialog>
+</div>
+
+<style>
+  .bookcase {
+    border-bottom: var(--rule);
+    background: var(--paper);
+  }
+
+  .bookcase__inner {
+    width: min(100% - 2rem, var(--max-width));
+    margin-inline: auto;
+    padding-block: clamp(var(--sp-8), 5vw, var(--sp-16));
+  }
+
+  .bookcase h3 {
+    margin-bottom: var(--sp-6);
+    font-size: clamp(2rem, 5vw, 4rem);
+  }
+
+  .bookcase__shelf {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--sp-4);
+    padding: var(--sp-3) 0 var(--sp-2);
+    border-bottom: 8px solid var(--ink);
+    list-style: none;
+  }
+
+  .book__cover {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--sp-3);
+    width: 100%;
+    min-height: clamp(8rem, 18vw, 14rem);
+    padding: var(--sp-4) var(--sp-3) var(--sp-4) clamp(1.1rem, 3vw, 2.5rem);
+    border: var(--rule);
+    border-radius: 0 var(--component-radius) var(--component-radius) 0;
+    background: var(--cover-color);
+    color: var(--ink);
+    text-align: left;
+    list-style: none;
+    cursor: pointer;
+    transform-origin: left bottom;
+    transition: transform 180ms ease-out;
+  }
+
+  .book__cover::-webkit-details-marker { display: none; }
+
+  .book__cover::before {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: clamp(0.6rem, 1.5vw, 1.3rem);
+    border-right: var(--component-border);
+    background: rgb(16 16 16 / 18%);
+    content: '';
+  }
+
+  @media (hover: hover) {
+    .book__cover:hover { transform: perspective(650px) translateY(-5px) rotateY(-9deg); }
+  }
+
+  .book__cover:focus-visible {
+    transform: perspective(650px) translateY(-5px) rotateY(-9deg);
+    outline-color: var(--ink);
+  }
+
+  .book__cover:is(:active, [data-touch-pressed]) {
+    transform: perspective(650px) translateY(-5px) rotateY(-9deg);
+    transition-duration: 0s;
+  }
+
+  .book__category {
+    font: 800 clamp(0.65rem, 1.4vw, 0.8rem)/1.25 var(--font-mono);
+    text-transform: uppercase;
+  }
+
+  .book__title {
+    font: 900 clamp(1.35rem, 4vw, 3.5rem)/0.95 var(--font-display);
+    overflow-wrap: anywhere;
+  }
+
+  .book__pages {
+    padding: clamp(var(--sp-4), 5vw, var(--sp-10));
+    border-left: 0.6rem solid var(--cover-color);
+    background: var(--paper);
+  }
+
+  details .book__pages { padding-inline: var(--sp-3); }
+
+  .book__pages header,
+  .book__pages dl { display: grid; gap: var(--sp-2); }
+
+  .book__pages h4 {
+    margin-block: var(--sp-2);
+    font-size: clamp(2rem, 7vw, 4.5rem);
+  }
+
+  .book__pages dt {
+    margin-top: var(--sp-3);
+    font-weight: 900;
+  }
+
+  .book__pages a {
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+  }
+
+  .book__stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    padding: 0;
+    list-style: none;
+  }
+
+  .book__stack li {
+    padding: var(--sp-1) var(--sp-2);
+    border: var(--component-border);
+    border-radius: var(--component-radius);
+    font-size: var(--fs-xs);
+  }
+
+  .bookcase__dialog {
+    position: fixed;
+    inset: 0;
+    width: min(44rem, 100% - 2rem);
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 0;
+    border: var(--rule);
+    background: var(--paper);
+    color: var(--ink);
+    overflow-y: auto;
+    transform-origin: left center;
+  }
+
+  .bookcase__dialog[open] { animation: book-open 320ms ease-out; }
+  .bookcase__dialog::backdrop { background: rgb(16 16 16 / 62%); }
+
+  .bookcase__dialog form {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    justify-content: flex-end;
+    padding: var(--sp-3) var(--sp-4);
+    background: var(--paper);
+  }
+
+  @keyframes book-open {
+    from { opacity: 0; transform: perspective(1100px) rotateY(-62deg); }
+    to { opacity: 1; transform: perspective(1100px) rotateY(0); }
+  }
+
+  @keyframes book-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @media (max-width: 639px) {
+    .bookcase__shelf {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .book {
+      padding-bottom: var(--sp-2);
+      border-bottom: 4px solid var(--ink);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .book__cover { transition: none; }
+    .book__cover:is(:hover, :focus-visible, :active, [data-touch-pressed]) { transform: none; }
+    .bookcase__dialog[open] { animation: book-fade 140ms ease-out; }
+  }
+</style>

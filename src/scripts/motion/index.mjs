@@ -5,6 +5,7 @@ import {
 import { mountPointerEffects } from './pointer-effects.mjs';
 import { mountMarquee } from './marquee.mjs';
 import { mountGrid } from './grid.mjs';
+import { mountHeroGrid } from './hero-grid.mjs';
 import { mountCardStacks } from './card-stack.mjs';
 import { mountTextEffects } from './text-effects.mjs';
 import { mountNavigationWipe } from './navigation-wipe.mjs';
@@ -16,6 +17,7 @@ const kineticFactories = [
   mountPointerEffects,
   mountMarquee,
   mountGrid,
+  mountHeroGrid,
   mountCardStacks,
   mountTextEffects,
 ];
