@@ -1,6 +1,7 @@
 ---
 import { projects } from '../data/site';
 import ProjectCard from './ProjectCard.astro';
+import ProjectBooks from './ProjectBooks.astro';
 import CardStack from './effects/CardStack.astro';
 import InfiniteProjectGrid from './effects/InfiniteProjectGrid.astro';
 import GlitchText from './effects/GlitchText.astro';
@@ -14,6 +15,7 @@ const secondary = projects.filter((project) => !project.featured);
     <h2 id="work-title" class="display" data-motion-shake>Selected work</h2>
   </header>
 
+  <ProjectBooks />
   <InfiniteProjectGrid />
 
   {featured && (

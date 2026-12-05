@@ -21,6 +21,7 @@ const resume = `${base}/${profile.resume}`.replace(/\/+/g, '/');
     loading="eager"
     fetchpriority="high"
   />
+  <canvas class="cover__grid" data-hero-grid aria-hidden="true"></canvas>
   <div class="cover__content">
     <p class="chapter__label">Bay Area Systems &amp; Embedded Software Engineer · C++23 · FreeRTOS · Go</p>
     <h1 id="cover-title" class="display" data-motion-shake>Systems<br />to screens.</h1>
@@ -41,6 +42,7 @@ const resume = `${base}/${profile.resume}`.replace(/\/+/g, '/');
     overflow: hidden;
     border-bottom: var(--rule);
     background: var(--yellow);
+    touch-action: pan-y pinch-zoom;
   }
 
   .cover__photo {
@@ -51,6 +53,21 @@ const resume = `${base}/${profile.resume}`.replace(/\/+/g, '/');
     object-fit: cover;
     object-position: center 62%;
     filter: grayscale(1) contrast(1.15);
+  }
+
+  .cover__grid {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    color: var(--ink);
+    opacity: 0.15;
+    pointer-events: none;
+  }
+
+  @media (forced-colors: active) {
+    .cover__grid { display: none; }
   }
 
   .cover__content {
