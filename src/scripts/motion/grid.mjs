@@ -15,6 +15,17 @@ export function layoutGridTiles(state, { columns = 4, rows = 4 } = {}) {
   });
 }
 
+// A partially visible tile at the left/top also needs a copy at the right/bottom.
+export function layoutGridCopies(layout, { width, height }) {
+  const copies = [];
+  layout.forEach(({ x, y }, source) => {
+    if (x < 0) copies.push({ x: x + width, y, source });
+    if (y < 0) copies.push({ x, y: y + height, source });
+    if (x < 0 && y < 0) copies.push({ x: x + width, y: y + height, source });
+  });
+  return copies;
+}
+
 export function createGridState({ tileCount, width, height }) {
   return {
     tileCount,
@@ -153,6 +164,9 @@ export function mountGrid(context) {
   if (!element) return null;
   const showcase = element.closest('[data-motion-showcase]');
   const tileNodes = [...element.querySelectorAll('[data-motion-grid-tile]')];
+  const copyNodes = [...element.querySelectorAll('[data-motion-grid-copy]')];
+  const posterPaths = tileNodes.map((node) => node.getAttribute('data-motion-grid-poster'));
+  const copySources = Array.from({ length: copyNodes.length }, () => -1);
   const bounds = element.getBoundingClientRect();
   if (bounds.width <= 0 || bounds.height <= 0 || tileNodes.length !== 16) return null;
 
@@ -189,6 +203,23 @@ export function mountGrid(context) {
         node.toggleAttribute('data-motion-tile-seam', seam);
         seamState[index] = seam;
       }
+    });
+    const copies = layoutGridCopies(layout, state);
+    copyNodes.forEach((node, index) => {
+      const copy = copies[index];
+      const path = copy && posterPaths[copy.source];
+      if (!path) {
+        if (copySources[index] !== -1) node.removeAttribute('data-active');
+        copySources[index] = -1;
+        return;
+      }
+      if (copySources[index] !== copy.source) {
+        node.style.setProperty('--grid-poster', `url("${path}")`);
+        node.setAttribute('data-active', '');
+        copySources[index] = copy.source;
+      }
+      node.style.setProperty('--tile-x', `${copy.x}px`);
+      node.style.setProperty('--tile-y', `${copy.y}px`);
     });
     previousLayout = layout;
   }
@@ -282,6 +313,10 @@ export function mountGrid(context) {
       element.removeAttribute('data-motion-enhanced');
       element.setAttribute('aria-hidden', 'true');
       element.removeAttribute('style');
+      for (const node of copyNodes) {
+        node.removeAttribute('style');
+        node.removeAttribute('data-active');
+      }
       for (const node of tileNodes) {
         node.setAttribute('aria-hidden', 'true');
         node.removeAttribute('data-motion-tile-seam');

@@ -2,7 +2,7 @@
 import { projects } from '../../data/site';
 import ProjectPoster from './ProjectPoster.astro';
 
-const tiles = Array.from({ length: 16 }, (_, index) => projects[index % projects.length]);
+const tiles = Array.from({ length: 16 }, (_, index) => projects[(index + Math.floor(index / 4)) % projects.length]);
 ---
 
 <div class="infinite-project-grid" data-motion-grid aria-hidden="true">
@@ -14,12 +14,16 @@ const tiles = Array.from({ length: 16 }, (_, index) => projects[index % projects
       <div
         data-motion-grid-tile={index}
         aria-hidden="true"
+        data-motion-grid-poster={`/images/project-posters/${project.name.toLowerCase()}.svg`}
         style={`left:${(index % 4) * 25}%;top:${Math.floor(index / 4) * 25}%`}
       >
         <div data-motion-grid-bounce>
           <ProjectPoster project={project} variant="grid" />
         </div>
       </div>
+    ))}
+    {Array.from({ length: 9 }, () => (
+      <div class="project-poster project-poster--grid" data-motion-grid-copy aria-hidden="true"></div>
     ))}
   </div>
 </div>

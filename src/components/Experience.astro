@@ -10,7 +10,7 @@ import { education, experience, featuredSkills } from '../data/site';
     <h2 id="experience-title" class="display" data-motion-shake>Systems.<br />Security.<br />Product.</h2>
   </header>
 
-  <div class="experience__body">
+  <div class="experience__body" style={`--experience-rows: ${experience.length}`}>
     <ol class="experience__timeline">
       {experience.map((item, index) => (
         <li>
@@ -61,6 +61,31 @@ import { education, experience, featuredSkills } from '../data/site';
           {featuredSkills.map((item) => <li>{item}</li>)}
         </ul>
       </div>
+      <figure class="experience__schematic" aria-labelledby="schematic-caption">
+        <figcaption id="schematic-caption" class="chapter__label">Systems to screens</figcaption>
+        <div class="experience__signal">
+          <svg viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+            <rect x="24" y="24" width="48" height="48" fill="var(--green)" />
+            <path d="M32 24V14m16 10V14m16 10V14M32 82V72m16 10V72m16 10V72M14 32h10M14 48h10M14 64h10m48-32h10M72 48h10M72 64h10" />
+            <rect x="38" y="38" width="20" height="20" fill="currentColor" />
+          </svg>
+          <p>Hardware</p>
+        </div>
+        <div class="experience__signal">
+          <svg viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+            <path d="M48 13l28 12v22c0 16-12 29-28 36-16-7-28-20-28-36V25z" fill="var(--green)" />
+            <path d="m36 47 8 8 16-17" />
+          </svg>
+          <p>Security</p>
+        </div>
+        <div class="experience__signal">
+          <svg viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+            <rect x="24" y="11" width="48" height="74" rx="3" fill="var(--green)" />
+            <path d="M32 21h32v47H32zm13 55h6" />
+          </svg>
+          <p>Product</p>
+        </div>
+      </figure>
     </aside>
   </div>
 </section>
@@ -79,7 +104,7 @@ import { education, experience, featuredSkills } from '../data/site';
 
   .experience__body {
     display: grid;
-    grid-template-columns: minmax(0, 1.55fr) minmax(18rem, 0.65fr);
+    grid-template-columns: minmax(0, 2fr) minmax(18rem, 1fr);
   }
 
   .experience__timeline {
@@ -102,18 +127,22 @@ import { education, experience, featuredSkills } from '../data/site';
 
   .experience__timeline article {
     min-width: 0;
-    padding: clamp(1.25rem, 4vw, 2.5rem);
+    padding: clamp(1.25rem, 3vw, 2rem);
   }
 
   .experience__timeline article > header {
     display: flex;
     justify-content: space-between;
     gap: 1rem;
+    align-items: start;
   }
+
+  .experience__timeline article > header > div { min-width: 0; }
 
   .experience__timeline h3 {
     font: 900 clamp(1.7rem, 4vw, 3.2rem)/0.95 var(--font-display);
     text-transform: uppercase;
+    overflow-wrap: break-word;
   }
 
   .experience__timeline article > header > p {
@@ -149,7 +178,9 @@ import { education, experience, featuredSkills } from '../data/site';
   }
 
   .experience__photo {
-    padding: 1.5rem;
+    display: grid;
+    align-content: center;
+    padding: 1.25rem;
   }
 
   .experience__photo-frame {
@@ -171,6 +202,7 @@ import { education, experience, featuredSkills } from '../data/site';
 
   .experience__credentials h3 {
     margin-top: 0.8rem;
+    overflow-wrap: break-word;
     font: 900 clamp(1.8rem, 3vw, 3rem)/0.95 var(--font-display);
     text-transform: uppercase;
   }
@@ -178,11 +210,112 @@ import { education, experience, featuredSkills } from '../data/site';
   .experience__credentials ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem 0.75rem;
+    gap: 0.5rem;
     margin-top: 1rem;
-    padding-left: 1.1rem;
+    padding: 0;
+    list-style: none;
     font: 800 0.72rem/1.3 var(--font-mono);
     text-transform: uppercase;
+  }
+
+  .experience__credentials li {
+    padding: 0.4rem 0.55rem;
+    border: var(--component-border);
+    border-radius: var(--component-radius);
+    background: var(--green);
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .experience__schematic {
+    display: grid;
+    position: relative;
+    isolation: isolate;
+    color: var(--ink);
+    background-image:
+      linear-gradient(to right, rgb(16 16 16 / 12%) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(16 16 16 / 12%) 1px, transparent 1px);
+    background-size: 1.25rem 1.25rem;
+  }
+
+  .experience__schematic figcaption {
+    align-self: start;
+    justify-self: center;
+    z-index: 1;
+    grid-area: 1 / 1;
+    margin-top: 0.8rem;
+    padding: 0.4rem 0.65rem;
+    border: var(--component-border);
+    background: var(--ink);
+    color: var(--green);
+  }
+
+  .experience__signal {
+    display: grid;
+    position: relative;
+    grid-column: 1;
+    align-content: center;
+    justify-items: center;
+    gap: 0.45rem;
+    min-height: 8rem;
+    padding: 0.55rem;
+  }
+
+  .experience__signal:nth-child(2) {
+    grid-row: 1;
+    padding-top: 2.6rem;
+  }
+
+  .experience__signal + .experience__signal { border-top: 1px dashed rgb(16 16 16 / 35%); }
+
+  .experience__signal::before {
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    border-left: 2px dashed var(--ink);
+    content: '';
+  }
+
+  .experience__signal svg {
+    display: block;
+    width: clamp(3.5rem, 8vw, 7.5rem);
+    padding: 0.3rem;
+    border: var(--component-border);
+    background: var(--green);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linecap: square;
+  }
+
+  .experience__signal p {
+    padding: 0.32rem 0.6rem;
+    border: var(--component-border);
+    background: var(--green);
+    font: 900 0.75rem/1.2 var(--font-mono);
+    text-transform: uppercase;
+  }
+
+  @media (min-width: 960px) {
+    @supports (grid-template-rows: subgrid) {
+      .experience__body { grid-template-rows: repeat(var(--experience-rows), auto); }
+
+      .experience__timeline,
+      .experience__credentials {
+        grid-row: 1 / -1;
+        display: grid;
+        grid-template-rows: subgrid;
+      }
+
+      .experience__timeline { grid-column: 1; }
+      .experience__credentials { grid-column: 2; }
+      .experience__schematic {
+        grid-row: 4 / -1;
+        grid-template-rows: subgrid;
+      }
+    }
   }
 
   @media (max-width: 959px) {
@@ -192,6 +325,23 @@ import { education, experience, featuredSkills } from '../data/site';
 
     .experience__credentials {
       border-left: 0;
+    }
+
+    .experience__schematic {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      padding-top: 2.6rem;
+    }
+
+    .experience__schematic figcaption { grid-area: 1 / 1 / 2 / -1; margin-top: -1.8rem; }
+    .experience__signal,
+    .experience__signal:nth-child(2) { grid-area: 1 / auto; padding-top: 0.55rem; }
+    .experience__signal + .experience__signal { border-top: 0; }
+    .experience__signal::before {
+      top: 50%;
+      inset-inline: 0;
+      bottom: auto;
+      border: 0;
+      border-top: 2px dashed var(--ink);
     }
   }
 
