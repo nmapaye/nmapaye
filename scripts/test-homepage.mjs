@@ -1003,11 +1003,11 @@ test('built experience chapter uses the approved compact mobile layout', async (
     /\.experience__timeline\[[^\]]+\]\s+ul\[[^\]]+\]\s*\{[^}]*font-size:\s*1rem[^}]*line-height:\s*1\.55[^}]*font-weight:\s*500/,
   );
   assert.match(
-    mobileCss,
+    css,
     /\.experience__credentials\[[^\]]+\]\s+ul\[[^\]]+\]\s*\{[^}]*padding:\s*0[^}]*list-style:\s*none/,
   );
   assert.match(
-    mobileCss,
+    css,
     /\.experience__credentials\[[^\]]+\]\s+li\[[^\]]+\]\s*\{[^}]*border:\s*var\(--component-border\)[^}]*border-radius:\s*var\(--component-radius\)/,
   );
   assert.match(
@@ -1028,6 +1028,16 @@ test('built experience chapter uses the approved compact mobile layout', async (
     experienceChapter,
     /<p class="chapter__label"[^>]*>Selected tools<\/p>\s*<ul role="list"[^>]*>/,
   );
+});
+
+test('homepage retains shared editorial guides and an accessible experience schematic', async () => {
+  const [html, css] = await Promise.all([readHomepage(), readBuiltCss()]);
+  assert.match(css, /\.operating-range\[[^\]]+\]\s*\{[^}]*grid-template-columns:\s*minmax\(0,1fr\) minmax\(0,3fr\)/);
+  assert.match(css, /\.chapter-index\[[^\]]+\]\s*\{[^}]*grid-template-columns:\s*repeat\(4,minmax\(0,1fr\)\)/);
+  assert.match(css, /grid-template-rows:\s*subgrid/);
+  assert.match(html, /<figure class="experience__schematic" aria-labelledby="schematic-caption"/);
+  assert.match(html, /id="schematic-caption"[^>]*>Systems to screens<\/figcaption>/);
+  assert.match(html, /<svg viewBox="0 0 96 96" aria-hidden="true" focusable="false"/);
 });
 
 test('homepage renders the final issue architecture without legacy chapters', async () => {

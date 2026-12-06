@@ -21,24 +21,25 @@ const ranges = [
 <style>
   .operating-range {
     display: grid;
-    grid-template-columns: minmax(11rem, 0.35fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
     border-bottom: var(--rule);
     background: var(--paper);
   }
 
   .operating-range h2 {
-    padding: 1.5rem;
+    padding: var(--chapter-grid-pad);
     border-right: var(--rule);
     font: 900 clamp(1.7rem, 3vw, 3rem)/0.9 var(--font-display);
     letter-spacing: -0.035em;
     text-transform: uppercase;
+    overflow-wrap: break-word;
   }
 
   .operating-range dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .operating-range dl > div { padding: 1.5rem; border-right: var(--rule); }
+  .operating-range dl > div { padding: var(--chapter-grid-pad); border-right: var(--rule); }
   .operating-range dl > div:last-child { border-right: 0; }
   .operating-range dt { font: 900 0.7rem/1.2 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
-  .operating-range dd { margin-top: 0.55rem; font-size: 0.9rem; font-weight: 700; line-height: 1.35; }
+  .operating-range dd { margin-top: 0.55rem; font-size: 1rem; font-weight: 700; line-height: 1.35; }
 
   @media (max-width: 959px) {
     .operating-range { grid-template-columns: 1fr; }

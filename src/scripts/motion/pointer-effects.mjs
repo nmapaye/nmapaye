@@ -2,6 +2,11 @@ export const BURST_SYMBOLS = ['✦', '◆', '⚡', '↗', '01', '02', '03', '04'
 
 const STICKER_LIFETIME = 900;
 const STICKER_EXIT_DURATION = 150;
+const STICKER_FADE_IN = 65;
+
+function stickerOpacity(age) {
+  return Math.max(0, Math.min(age / STICKER_FADE_IN, 1 - age / STICKER_LIFETIME));
+}
 
 export function shouldSpawnSticker(previous, next, limits) {
   if (!previous) return false;
@@ -85,6 +90,7 @@ export function mountPointerEffects(context) {
       if (image && stickerSources.length) {
         image.src = stickerSources[index % stickerSources.length];
         image.loading = 'eager';
+        image.decoding = 'sync';
       }
       fragment.append(clone);
     }
@@ -128,10 +134,7 @@ export function mountPointerEffects(context) {
       return {
         ...item,
         exitingAt: timestamp,
-        exitOpacity: Math.max(
-          0,
-          1 - (timestamp - item.startedAt) / STICKER_LIFETIME,
-        ),
+        exitOpacity: stickerOpacity(timestamp - item.startedAt),
       };
     });
     state.lastSticker = null;
@@ -166,10 +169,11 @@ export function mountPointerEffects(context) {
           Math.min(1, (timestamp - item.startedAt) / STICKER_LIFETIME),
         );
         node.style.setProperty('--sticker-x', `${item.x}px`);
-        node.style.setProperty('--sticker-y', `${item.y + progress * 72}px`);
+        node.style.setProperty('--sticker-y', `${item.y}px`);
+        node.style.setProperty('--sticker-drop', `${progress * 56}px`);
         node.style.setProperty('--sticker-rotate', `${item.rotation}deg`);
         if (item.exitingAt === undefined) {
-          node.style.opacity = String(Math.max(0, 1 - progress));
+          node.style.opacity = String(stickerOpacity(timestamp - item.startedAt));
           return;
         }
         const exitProgress = Math.max(
@@ -282,7 +286,8 @@ export function mountPointerEffects(context) {
   });
 
   function handlePointerMove(event) {
-    const samples = event.getCoalescedEvents?.() || [event];
+    const coalesced = event.getCoalescedEvents?.();
+    const samples = coalesced?.length ? coalesced : [event];
     const zone = event.target.closest?.('[data-motion-hero], [data-motion-showcase]');
     if (!context.policy.finePointerEffects) {
       clearPointer();
@@ -314,6 +319,7 @@ export function mountPointerEffects(context) {
         timestamp: sample.timeStamp,
       };
       if (state.stickerZone !== zone || !state.lastSticker) {
+        ensureStickerNodes();
         state.stickerZone = zone;
         state.lastSticker = nextSticker;
         continue;
@@ -327,9 +333,15 @@ export function mountPointerEffects(context) {
       ) {
         ensureStickerNodes();
         if (stickerNodes.length === 0) continue;
-        const index = state.stickerCursor % stickerNodes.length;
-        state.stickerCursor += 1;
-        state.stickers = state.stickers.filter((item) => item.index !== index);
+        // Never teleport a card that is still fading. Wait for a loaded, idle slot.
+        const candidates = stickerNodes.map((_, offset) => (state.stickerCursor + offset) % stickerNodes.length);
+        const index = candidates.find((candidate) => {
+          if (state.stickers.some((item) => item.index === candidate)) return false;
+          const image = stickerNodes[candidate].querySelector?.('[data-motion-sticker-image]');
+          return !image || (image.complete && image.naturalWidth > 0);
+        });
+        if (index === undefined) continue;
+        state.stickerCursor = (index + 1) % stickerNodes.length;
         state.stickers.push({
           index,
           x: sample.clientX,

@@ -2,10 +2,10 @@
 import GlitchText from './effects/GlitchText.astro';
 
 const chapters = [
-  { number: '01', label: 'Work', href: '#work' },
-  { number: '02', label: 'Experience', href: '#experience' },
-  { number: '03', label: 'Notes', href: '#notes' },
-  { number: '04', label: 'Contact', href: '#contact' },
+  { number: '01', label: 'Work', detail: 'Projects & case studies', href: '#work' },
+  { number: '02', label: 'Experience', detail: 'Roles & education', href: '#experience' },
+  { number: '03', label: 'Notes', detail: 'Writing & experiments', href: '#notes' },
+  { number: '04', label: 'Contact', detail: 'Ways to get in touch', href: '#contact' },
 ];
 ---
 
@@ -13,9 +13,12 @@ const chapters = [
   {chapters.map((chapter) => (
     <a href={chapter.href}>
       <span>{chapter.number} /</span>
-      <div class="glitch-text" data-motion-shuffle data-motion-shuffle-label={chapter.label}>
-        <strong>{chapter.label}</strong>
-        <GlitchText text={chapter.label} />
+      <div class="chapter-index__title">
+        <div class="glitch-text" data-motion-shuffle data-motion-shuffle-label={chapter.label}>
+          <strong>{chapter.label}</strong>
+          <GlitchText text={chapter.label} />
+        </div>
+        <p>{chapter.detail}</p>
       </div>
     </a>
   ))}
@@ -24,16 +27,17 @@ const chapters = [
 <style>
   .chapter-index {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     border-bottom: var(--rule);
     background: var(--green);
   }
 
   .chapter-index a {
-    min-height: 7rem;
-    padding: 1rem;
+    min-width: 0;
+    padding: var(--chapter-grid-pad);
     display: grid;
-    align-content: space-between;
+    align-content: start;
+    gap: 0.9rem;
     border-right: var(--rule);
     color: var(--ink);
     text-transform: uppercase;
@@ -43,17 +47,29 @@ const chapters = [
     border-right: 0;
   }
 
-  .chapter-index span {
+  .chapter-index a:focus-visible { outline-offset: -5px; }
+
+  .chapter-index__title { display: grid; gap: 0.45rem; }
+
+  .chapter-index__title p {
+    font-size: 0.875rem;
+    font-weight: 650;
+    line-height: 1.25;
+    text-transform: none;
+  }
+
+  .chapter-index a > span {
     font: 900 0.7rem/1 var(--font-mono);
   }
 
   .chapter-index .glitch-text {
     font: 900 clamp(1.2rem, 3vw, 2.4rem)/0.9 var(--font-display);
+    overflow-wrap: anywhere;
   }
 
   @media (max-width: 959px) {
     .chapter-index {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .chapter-index a:nth-child(2) {

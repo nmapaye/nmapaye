@@ -4,6 +4,7 @@ import {
   advanceGrid,
   createGridState,
   layoutGridTiles,
+  layoutGridCopies,
   mountGrid,
   reduceGrid,
 } from '../src/scripts/motion/grid.mjs';
@@ -77,6 +78,26 @@ test('touch threshold is horizontal and recycled tiles cross opposite seams', ()
   assert.ok(
     xIntervals.slice(1).every((value, index) => value - xIntervals[index] <= 50),
   );
+});
+
+test('edge copies cover every pixel after movement in either direction', () => {
+  const width = 493.5;
+  const height = 311.75;
+  for (const [x, y] of [[0, 0], [80, 0], [0, 81], [80, 81], [width - 0.23, height - 0.48], [width / 4, height / 4]]) {
+    const layout = layoutGridTiles({ tileCount: 16, width, height, x, y });
+    const copies = layoutGridCopies(layout, { width, height });
+    assert.ok(copies.length <= 9);
+    const area = [...layout, ...copies].reduce((total, r) => {
+      const visibleW = Math.max(0, Math.min(width, r.x + width / 4) - Math.max(0, r.x));
+      const visibleH = Math.max(0, Math.min(height, r.y + height / 4) - Math.max(0, r.y));
+      return total + visibleW * visibleH;
+    }, 0);
+    assert.ok(Math.abs(area - width * height) < 1e-6, `coverage after moving to ${x}, ${y}`);
+    for (const copy of copies) {
+      assert.ok(copy.x === layout[copy.source].x || copy.x === layout[copy.source].x + width);
+      assert.ok(copy.y === layout[copy.source].y || copy.y === layout[copy.source].y + height);
+    }
+  }
 });
 
 test('a new pointer clears stale velocity before a stationary release', () => {
