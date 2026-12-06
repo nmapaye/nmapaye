@@ -166,7 +166,8 @@ export function mountPointerEffects(context) {
           Math.min(1, (timestamp - item.startedAt) / STICKER_LIFETIME),
         );
         node.style.setProperty('--sticker-x', `${item.x}px`);
-        node.style.setProperty('--sticker-y', `${item.y + progress * 72}px`);
+        node.style.setProperty('--sticker-y', `${item.y}px`);
+        node.style.setProperty('--sticker-drop', `${progress * 56}px`);
         node.style.setProperty('--sticker-rotate', `${item.rotation}deg`);
         if (item.exitingAt === undefined) {
           node.style.opacity = String(Math.max(0, 1 - progress));

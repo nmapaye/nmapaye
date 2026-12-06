@@ -198,6 +198,23 @@ function firstActiveSticker(harness) {
   return harness.stickers.find((node) => node.attrs.has('data-active'));
 }
 
+test('poster flight keeps the pointer anchor separate from falling drift', () => {
+  let time = 70;
+  const harness = createPointerHarness({ clock: () => time });
+  for (const [x, y, timeStamp] of [[0, 620, 0], [70, 628, 70]]) {
+    harness.dispatch('pointermove', { target: harness.showcase, clientX: x, clientY: y, timeStamp });
+  }
+  harness.controller.update(70);
+  const sticker = firstActiveSticker(harness);
+  assert.equal(sticker.style.values.get('--sticker-x'), '70px');
+  assert.equal(sticker.style.values.get('--sticker-y'), '628px');
+  assert.equal(sticker.style.values.get('--sticker-drop'), '0px');
+  time = 520;
+  harness.controller.update(time);
+  assert.equal(sticker.style.values.get('--sticker-y'), '628px');
+  assert.equal(sticker.style.values.get('--sticker-drop'), '28px');
+});
+
 test('stickers require both 60 pixels and 60 milliseconds', () => {
   const previous = { x: 0, y: 0, timestamp: 0 };
   assert.equal(

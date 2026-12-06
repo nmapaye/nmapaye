@@ -96,9 +96,21 @@
 }
 
 [data-motion-sticker] {
+  inset: 0 auto auto 0;
   width: clamp(7rem, 12vw, 11rem);
-  transform: translate3d(var(--sticker-x), var(--sticker-y), 0)
-    rotate(var(--sticker-rotate));
+  aspect-ratio: 4 / 5;
+  /* Pointer coordinates anchor the card center; use only the visible room below for drift. */
+  transform: translate3d(
+    calc(var(--sticker-x) - 50%),
+    calc(var(--sticker-y) - 50% + min(var(--sticker-drop, 0px), max(0px, calc(100dvh - var(--sticker-y) - 62%)))),
+    0
+  ) rotate(var(--sticker-rotate));
+}
+
+[data-motion-sticker-image] {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 [data-motion-particle] {
@@ -166,7 +178,7 @@
 
 .infinite-project-grid {
   position: relative;
-  height: clamp(24rem, 62vw, 44rem);
+  height: clamp(20rem, 49vw, 38rem);
   overflow: clip;
   border-bottom: var(--rule);
   background: var(--paper);
@@ -190,6 +202,25 @@
   left: 0 !important;
   top: 0 !important;
   width: 25%;
+}
+
+[data-motion-grid-copy] {
+  display: none;
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 25%;
+  height: 25%;
+  pointer-events: none;
+  background-image: var(--grid-poster);
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  contain: layout paint style;
+  transform: translate3d(var(--tile-x, 0px), var(--tile-y, 0px), 0);
+}
+
+[data-motion-grid][data-motion-enhanced] [data-motion-grid-copy][data-active] {
+  display: block;
 }
 
 [data-motion-grid-bounce] {
