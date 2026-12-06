@@ -20,6 +20,7 @@
   --radius: 0;
   --max-width: 78rem;
   --nav-height: 4.25rem;
+  --chapter-grid-pad: clamp(1rem, 2vw, 1.5rem);
 
   /* Selective component details; preserve the editorial layout and type. */
   --component-radius: 5px;
