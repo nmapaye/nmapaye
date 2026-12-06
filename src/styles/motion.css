@@ -97,7 +97,14 @@
 
 [data-motion-sticker] {
   inset: 0 auto auto 0;
-  width: clamp(7rem, 12vw, 11rem);
+  /* Scale only close to an edge so the pivot can stay exactly on the pointer. */
+  width: max(0px, min(
+    clamp(7rem, 12vw, 11rem),
+    calc((var(--sticker-x, 0px) - 5px) * 1.55),
+    calc((100dvw - var(--sticker-x, 0px) - 5px) * 1.55),
+    calc((var(--sticker-y, 0px) - 5px) * 1.33),
+    calc((100dvh - var(--sticker-y, 0px) - 5px) * 1.33)
+  ));
   aspect-ratio: 4 / 5;
   /* Pointer coordinates anchor the card center; use only the visible room below for drift. */
   transform: translate3d(

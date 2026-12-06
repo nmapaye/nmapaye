@@ -79,13 +79,14 @@ function createPointerHarness({
   kinetic = true,
   mount = true,
   withObserver = true,
+  stickerCount = 24,
 } = {}) {
   const handlers = new Map();
   const windowHandlers = new Map();
   const hero = new FakeNode({ attrs: { 'data-motion-hero': '' } });
   const showcase = new FakeNode({ attrs: { 'data-motion-showcase': '' } });
   const blobs = [new FakeNode(), new FakeNode()];
-  const stickers = Array.from({ length: 24 }, () => new FakeNode());
+  const stickers = Array.from({ length: stickerCount }, () => new FakeNode());
   const particles = Array.from({ length: 8 }, () => new FakeNode());
   let observer;
   const addSignalOwnedListener = (store, type, listener, options = {}) => {
@@ -213,6 +214,27 @@ test('poster flight keeps the pointer anchor separate from falling drift', () =>
   harness.controller.update(time);
   assert.equal(sticker.style.values.get('--sticker-y'), '628px');
   assert.equal(sticker.style.values.get('--sticker-drop'), '28px');
+});
+
+test('full poster pool fades in place rather than flashing to a new pointer sample', () => {
+  let clock = 0;
+  const harness = createPointerHarness({ clock: () => clock, stickerCount: 1 });
+  const event = (x, now) => {
+    clock = now;
+    harness.dispatch('pointermove', { target: harness.showcase, clientX: x, clientY: 300, timeStamp: now, getCoalescedEvents: () => [] });
+    harness.controller.update(now);
+  };
+  event(0, 0);
+  event(80, 80);
+  const sticker = firstActiveSticker(harness);
+  assert.equal(sticker.style.opacity, '0', 'new posters fade in without a hard flash');
+  event(160, 160);
+  assert.equal(sticker.style.values.get('--sticker-x'), '80px', 'a live poster stays at its original anchor');
+  assert.ok(Number(sticker.style.opacity) > 0.8);
+  harness.controller.update(980);
+  assert.equal(firstActiveSticker(harness), undefined);
+  event(240, 1000);
+  assert.equal(sticker.style.values.get('--sticker-x'), '240px', 'the slot reopens after the previous card expires');
 });
 
 test('stickers require both 60 pixels and 60 milliseconds', () => {
