@@ -156,6 +156,7 @@ test('the staged Sites distribution serves real Astro pages and assets', async (
     '/apple-touch-icon.png',
     '/og.png',
     '/resume.pdf',
+    '/sitemap.xml',
   ]) {
     await assertAvailable(worker, assets, path);
   }
@@ -186,4 +187,41 @@ test('the staged worker preserves directory-route query strings and returns 404 
     { ASSETS: recordingAssets },
   );
   assert.equal(unknownRoute.status, 404);
+});
+
+test('the staged worker serves the branded 404 with a real 404 for HTML navigation', async () => {
+  const worker = await getStagedWorker();
+  const assets = await createFilesystemAssets(clientRoot);
+  const path = 'https://portfolio.example/missing/writing/';
+  const headers = { Accept: 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.5' };
+  const branded = await worker.fetch(new Request(path, { headers }), { ASSETS: assets });
+  assert.equal(branded.status, 404);
+  assert.equal(branded.headers.get('Content-Type'), 'text/html; charset=utf-8');
+  assert.equal(branded.headers.get('Cache-Control'), 'no-store');
+  const html = await branded.text();
+  assert.match(html, /<meta name="robots" content="noindex">/);
+  assert.match(html, /<h1[^>]*>Page not found<\/h1>/i);
+  const recoveryNav = html.match(/<nav\b(?=[^>]*aria-label="Find another page")[^>]*>(.*?)<\/nav>/s)?.[1];
+  assert.ok(recoveryNav, 'the recovery navigation must be present');
+  const recoveryLinks = [...recoveryNav.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>([^<]+)<\/a>/g)]
+    .map(([, href, label]) => [label, href]);
+  for (const [label, target] of [
+    ['Work', '/#work'],
+    ['About', '/about/'],
+    ['Notes', '/writing/'],
+    ['Resume', '/resume.pdf'],
+    ['Email', 'mailto:nmapaye@ucsc.edu'],
+  ]) {
+    assert.ok(recoveryLinks.some(([text, href]) => text === label && href === target), label + ' must link to ' + target);
+  }
+  const head = await worker.fetch(new Request(path, { method: 'HEAD', headers }), { ASSETS: assets });
+  assert.equal(head.status, 404);
+  assert.equal(head.body, null);
+  assert.equal(head.headers.get('Content-Type'), 'text/html; charset=utf-8');
+
+  const raw = await worker.fetch(new Request('https://portfolio.example/missing.css', {
+    headers: { Accept: 'text/css,*/*;q=0.1' },
+  }), { ASSETS: assets });
+  assert.equal(raw.status, 404);
+  assert.equal(await raw.text(), 'Not Found');
 });

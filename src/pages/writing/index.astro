@@ -1,11 +1,11 @@
 ---
-import { getCollection } from 'astro:content';
 import Footer from '../../components/Footer.astro';
 import Nav from '../../components/Nav.astro';
 import Base from '../../layouts/Base.astro';
 import { profile } from '../../data/site';
+import { getPublishedWriting } from '../../data/writing';
 
-const posts = (await getCollection('writing', ({ data }) => !data.draft))
+const posts = (await getPublishedWriting())
   .sort((a, b) => b.data.publishedDate.valueOf() - a.data.publishedDate.valueOf());
 
 const formatDate = (date: Date) =>

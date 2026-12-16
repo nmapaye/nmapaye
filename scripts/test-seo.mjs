@@ -292,14 +292,26 @@ test('homepage describes AURORA using its current on-device implementation', asy
 });
 
 test('crawler discovery files point at the canonical domain', async () => {
-  const [robots, sitemap] = await Promise.all([
+  const [robots, sitemap, flatSitemap, writing] = await Promise.all([
     readOutput('robots.txt'),
     readOutput('sitemap-index.xml'),
+    readOutput('sitemap.xml'),
+    readOutput('writing/index.html'),
   ]);
 
   assert.match(robots, /^User-agent: \*\nAllow: \/\n/m);
   assert.match(robots, /Sitemap: https:\/\/nmapaye\.com\/sitemap-index\.xml/);
   assert.match(sitemap, /https:\/\/nmapaye\.com\/sitemap-0\.xml/);
+  assert.match(robots, /^Sitemap: https:\/\/nmapaye\.com\/sitemap\.xml$/m);
+  assert.match(flatSitemap, /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
+  const locations = [...flatSitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => decodeHtml(url));
+  const publishedPosts = [...new Set([...writing.matchAll(/href="(\/writing\/[^"]+\/)"/g)]
+    .map(([, path]) => decodeHtml(path)))];
+  assert.ok(publishedPosts.length > 0, 'writing index must supply at least one published note');
+  const expected = ['/', '/about/', '/writing/', ...publishedPosts]
+    .map((path) => new URL(path, canonicalUrl).href)
+    .sort();
+  assert.deepEqual(locations.sort(), expected, 'flat sitemap must contain only canonical main and published writing routes');
 });
 
 test('writing index publishes the public archive note and the AURORA case study', async () => {

@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://nmapaye.com/sitemap-index.xml
+Sitemap: https://nmapaye.com/sitemap.xml
