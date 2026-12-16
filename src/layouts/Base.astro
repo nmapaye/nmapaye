@@ -9,6 +9,7 @@ import MotionLayer from '../components/effects/MotionLayer.astro';
 interface Props {
   title?: string;
   description?: string;
+  noindex?: boolean;
   ogType?: 'website' | 'article';
   structuredData?: Record<string, unknown>;
   kinetic?: boolean;
@@ -18,6 +19,7 @@ interface Props {
 const {
   title = `${profile.name} | ${profile.title}`,
   description = profile.description,
+  noindex = false,
   ogType = 'website',
   structuredData,
   kinetic = false,
@@ -49,6 +51,7 @@ const ogImageAlt = `${profile.name} | ${profile.title} portfolio`;
     />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
 
     <!-- Open Graph / social -->

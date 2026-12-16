@@ -1,0 +1,68 @@
+---
+import Footer from '../components/Footer.astro';
+import Nav from '../components/Nav.astro';
+import Base from '../layouts/Base.astro';
+import { links, nav, profile } from '../data/site';
+
+const resume = `${import.meta.env.BASE_URL}/${profile.resume}`.replace(/\/+/g, '/');
+const recoveryLinks = [
+  ...nav.filter(({ label }) => ['Work', 'About', 'Notes'].includes(label)),
+  { label: 'Resume', href: resume },
+  { label: 'Email', href: `mailto:${links.email}` },
+];
+---
+
+<Base
+  title={`Page not found | ${profile.name}`}
+  description="This page could not be found. Find Nathaniel Mapaye’s work, notes, or contact details."
+  motion={false}
+  noindex
+>
+  <Nav motion={false} />
+  <main id="main-content" class="not-found" tabindex="-1">
+    <div class="container">
+      <p class="eyebrow">Error / 404</p>
+      <h1 class="display">Page not found</h1>
+      <p class="not-found__intro">This link may have changed, or the address may be wrong. Try one of these pages instead.</p>
+      <nav class="not-found__links" aria-label="Find another page">
+        {recoveryLinks.map(({ label, href }) => (
+          <a class:list={['btn', { 'btn--primary': label === 'Work' }]} href={href}>{label}</a>
+        ))}
+      </nav>
+    </div>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .not-found {
+    min-height: 65vh;
+    padding-block: clamp(3rem, 9vw, 8rem);
+    background: var(--yellow);
+  }
+
+  .not-found h1 {
+    max-width: 11ch;
+    margin-top: var(--sp-4);
+    font-size: clamp(2.6rem, 12vw, 9rem);
+  }
+
+  .not-found__intro {
+    max-width: 48ch;
+    margin-top: var(--sp-6);
+    font-size: var(--fs-lg);
+  }
+
+  .not-found__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-4);
+    margin-top: var(--sp-8);
+  }
+
+  .not-found__links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+</style>
