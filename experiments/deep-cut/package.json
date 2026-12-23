@@ -1,0 +1,14 @@
+{
+  "name": "deep-cut-quiz-preview",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "preview": "node preview.mjs",
+    "test": "node --test tests/*.test.mjs tests/frontend-smoke.mjs",
+    "test:http": "node verify-http.mjs"
+  }
+}

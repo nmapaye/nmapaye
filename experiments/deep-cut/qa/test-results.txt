@@ -1,0 +1,31 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> deep-cut-quiz-preview@0.1.0 test
+> node --test tests/*.test.mjs tests/frontend-smoke.mjs
+
+✔ real SQLite entry handler creates, hides answers, authenticates and stores only token hashes (52.497824ms)
+✔ deterministic normalized matching, aliases, rarity, punctuation distinctions and conservative typos (18.416286ms)
+✔ timer uses server deadline, blank advances safely, and late accepted guesses score zero (7.764624ms)
+✔ editing creates distinct leaderboard epoch and old plays retain snapshot; deletion cascades (13.549749ms)
+✔ concurrent duplicate submissions can only score and advance once (11.366848ms)
+✔ AI only selects approved answer, opt-in and malformed or unavailable responses fail to deterministic rules (9.816039ms)
+✔ AI suggestion category is generic and daily global cap is atomic; next UTC day resets (44.319307ms)
+✔ AI is disabled by default and templates remain usable (5.135539ms)
+✔ malformed inputs, cross-origin requests, answer bounds, body size and duplicate aliases rejected (7.674856ms)
+✔ expired links/plays not visible; anonymous per-quiz daily cap (6.536339ms)
+✔ both creator and player consent required; current creator revocation also wins for existing play (11.601637ms)
+✔ GET→start edit race returns exact snapshot metadata, timer, count and reachable maximum (6.171387ms)
+✔ expired same-answer lease recovers deterministically without another provider call (6.141631ms)
+✔ nonexistent IDs cannot consume global play quota; authorized removal works even after expiry (130.28137ms)
+✔ over-cap quiz requests do not starve other quizzes; global denial is conservative (79.143499ms)
+✔ expired owner metadata requires exact token; public and PUT stay blocked, DELETE allowed (4.898619ms)
+PASS: DOM fixture executed actual frontend against actual local Worker/SQLite; create, template ideas, stale public GET to updated 4-question snapshot with 290/290 score and updated title, leaderboard, conflict no duplicate resend, stale start/answer response guards, separate edit fragment, edit + AI flag transition, revoke, expired owner view + confirmation-protected deletion. No browser rendering assertion.
+✔ tests/frontend-smoke.mjs (428.759031ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 583.645085
