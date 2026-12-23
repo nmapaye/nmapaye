@@ -1,0 +1,24 @@
+# Review-only configuration; no real database ID, no public route, no external
+# deployment by default. The owner must verify Workers Free (not Paid) before use.
+name = "deep-cut-private-review"
+main = "src/worker.mjs"
+compatibility_date = "2026-12-23"
+workers_dev = false
+preview_urls = false
+
+[vars]
+AI_ENABLED = "false"
+
+[ai]
+binding = "AI"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "deep-cut"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]

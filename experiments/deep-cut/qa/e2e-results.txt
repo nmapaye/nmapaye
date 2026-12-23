@@ -1,0 +1,2 @@
+PASS HTTP create, no solution leakage, owner auth, play, alias, repeat, wrong answer, finish, board, AI-off fallback, revoke.
+PASS Chromium desktop/mobile layout, anonymous quiz creation, separate capability URLs, fresh guest browser, 3 actual guesses/130 pts, leaderboard, owner revoke, invalid link, no JS errors.
